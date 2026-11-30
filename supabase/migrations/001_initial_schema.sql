@@ -89,7 +89,7 @@ set search_path = public
 as $$
 declare chosen_name text;
 begin
-  chosen_name := coalesce(nullif(new.raw_user_meta_data->>'username',''), split_part(new.email,'@',1));
+  chosen_name := coalesce(nullif(new.raw_user_meta_data->>'username',''), 'shinobi_' || left(new.id::text, 8));
   insert into public.profiles(id, username) values (new.id, left(chosen_name,24))
   on conflict (id) do nothing;
   insert into public.user_roles(user_id, role) values (new.id, 'player')
