@@ -14,6 +14,12 @@
   };
   async function init() {
     try {
+      if (!document.querySelector('link[href="theme-overrides.css"]')) {
+        const theme = document.createElement("link");
+        theme.rel = "stylesheet";
+        theme.href = "theme-overrides.css";
+        document.head.appendChild(theme);
+      }
       if (!window.supabase) await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
       if (!window.NARUTO_RP_CONFIG) {
         await new Promise((resolve, reject) => {
