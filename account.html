@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аккаунты — NARUTO RP [MANGA EDITION]</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="manga-header">
+    <div class="header-wrap">
+      <a href="index.html" class="manga-brand">
+        <img src="logo-sns.png" alt="Логотип сервера SnS Project" class="manga-logo-img">
+        <span class="brand-badge">NARUTO<span>RP</span></span>
+        <span class="brand-meta">
+          <strong>[НАЗВАНИЕ ПРОЕКТА]</strong>
+          <small>GARRY'S MOD · СЕРВЕР ШИНОБИ</small>
+        </span>
+      </a>
+      <button class="burger-btn" id="burgerBtn" type="button" aria-expanded="false">Меню</button>
+      <nav class="manga-nav" id="mangaNav">
+        <a href="index.html" class="">Главная</a>
+        <a href="rules.html" class="">Правила</a>
+        <a href="info.html" class="">Информация</a>
+        <a href="help.html" class="">Помощь</a>
+        <a href="tickets.html" class="">Тикеты</a>
+        <a href="account.html" class="active">Аккаунты</a>
+      </nav>
+      <div class="auth-strip">
+        <span id="headerAccountChip" class="user-pill">Загрузка...</span>
+        <button type="button" id="headerLogoutBtn" class="m-btn m-btn-sm m-btn-white">Выйти</button>
+      </div>
+    </div>
+  </header>
+  <div class="screentone-bar" aria-hidden="true"></div>
+
+  <main class="page-wrap">
+    <div class="subpage-header"><div><span class="panel-tag orange">РАЗДЕЛ #05 · АККАУНТЫ</span><h1>Аккаунты и права</h1><p>Вход в аккаунты, выдача прав (редактирование правил, тикеты, роли) и бесплатная БД для GitHub.</p></div><div class="subpage-jp">権限 · АККАУНТ</div></div>
+    <div class="account-split">
+      <div>
+        <div class="chapter-panel" style="margin-bottom:20px;">
+          <h2><span class="chapter-num">IN</span> Вход в аккаунт</h2>
+          <form id="loginByNameForm">
+            <div class="m-field"><label for="loginUsername">Имя аккаунта</label><input type="text" id="loginUsername" class="m-input" placeholder="Введите ник аккаунта" required></div>
+            <button type="submit" class="m-btn m-btn-orange">Войти / Создать аккаунт</button>
+          </form>
+          <div style="margin-top:18px;">
+            <div class="dossier-title">Готовые аккаунты для проверки прав</div>
+            <div id="quickSwitchAccounts"></div>
+          </div>
+        </div>
+
+        <div class="chapter-panel">
+          <h2><span class="chapter-num">DB</span> Бесплатная БД для GitHub</h2>
+          <p style="font-size:13.5px;color:var(--ink-soft);">Для синхронизации аккаунтов, правил и тикетов между всеми игроками на GitHub Pages подключите бесплатный tier <strong>Supabase</strong> (PostgreSQL) или <strong>Firebase Firestore</strong>, либо сохраняйте JSON-снимок:</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" id="exportDbBtn" class="m-btn m-btn-sm m-btn-white">Экспорт JSON</button>
+            <button type="button" id="importDbBtn" class="m-btn m-btn-sm m-btn-white">Импорт JSON</button>
+          </div>
+          <textarea id="dbJsonDump" class="m-input" style="font-family:var(--font-mono);font-size:11.5px;min-height:120px;" placeholder="JSON-снимок базы данных"></textarea>
+        </div>
+      </div>
+
+      <div class="chapter-panel">
+        <h2><span class="chapter-num">ACL</span> Выдача прав аккаунтам</h2>
+        <div id="roleManageLocked" class="draft-alert" style="display:none;">
+          <strong>Требуется право can_manage_roles</strong>
+          Выдавать права и создавать аккаунты с ролями может только аккаунт с правом <code>can_manage_roles</code> (например, <code>HokageAdmin</code>).
+        </div>
+
+        <form id="createAccountForm" style="margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid var(--ink);">
+          <div class="form-row-3" style="grid-template-columns:1fr 1fr;">
+            <div class="m-field"><label for="newAccName">Новый аккаунт</label><input type="text" id="newAccName" class="m-input" placeholder="Никнейм" required></div>
+            <div class="m-field"><label for="newAccRole">Роль</label><input type="text" id="newAccRole" class="m-input" placeholder="Например: Редактор правил"></div>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;">
+            <label><input type="checkbox" id="newPermRules"> Редактировать правила (<code>can_edit_rules</code>)</label>
+            <label><input type="checkbox" id="newPermTickets"> Тикеты (<code>can_manage_tickets</code>)</label>
+            <label><input type="checkbox" id="newPermRoles"> Выдача прав (<code>can_manage_roles</code>)</label>
+          </div>
+          <button type="submit" class="m-btn m-btn-red">Создать аккаунт</button>
+        </form>
+
+        <div style="overflow-x:auto;">
+          <table class="manga-table">
+            <thead>
+              <tr>
+                <th>Аккаунт</th>
+                <th>Роль</th>
+                <th>Правила</th>
+                <th>Тикеты</th>
+                <th>Права</th>
+                <th>Удалить</th>
+              </tr>
+            </thead>
+            <tbody id="usersPermissionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="screentone-bar" aria-hidden="true"></div>
+  <footer class="manga-footer">
+    <div class="footer-inner">
+      <div class="manga-brand">
+        <img src="logo-sns.png" alt="Логотип сервера SnS Project" class="manga-logo-img" style="border-color:#FFFFFF;">
+        <span class="brand-badge" style="border-color:#FFFFFF;">NARUTO<span>RP</span></span>
+        <span class="brand-meta">
+          <strong style="color:#FFFFFF;">[НАЗВАНИЕ ПРОЕКТА]</strong>
+          <small>GARRY'S MOD ROLEPLAY PORTAL</small>
+        </span>
+      </div>
+      <nav class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="rules.html">Правила</a>
+        <a href="info.html">Информация</a>
+        <a href="help.html">Помощь</a>
+        <a href="tickets.html">Тикеты</a>
+        <a href="account.html">Аккаунты</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      <span>© Naruto RP · Garry's Mod. Поля [ЗАГЛУШКА] / [ЧЕРНОВИК] заменяются данными сервера.</span>
+      <span>忍道 · СВИТОК ПРОЕКТА</span>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
