@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Правила — NARUTO RP [MANGA EDITION]</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="manga-header">
+    <div class="header-wrap">
+      <a href="index.html" class="manga-brand">
+        <img src="logo-sns.png" alt="Логотип сервера SnS Project" class="manga-logo-img">
+        <span class="brand-badge">NARUTO<span>RP</span></span>
+        <span class="brand-meta">
+          <strong>[НАЗВАНИЕ ПРОЕКТА]</strong>
+          <small>GARRY'S MOD · СЕРВЕР ШИНОБИ</small>
+        </span>
+      </a>
+      <button class="burger-btn" id="burgerBtn" type="button" aria-expanded="false">Меню</button>
+      <nav class="manga-nav" id="mangaNav">
+        <a href="index.html" class="">Главная</a>
+        <a href="rules.html" class="active">Правила</a>
+        <a href="info.html" class="">Информация</a>
+        <a href="help.html" class="">Помощь</a>
+        <a href="tickets.html" class="">Тикеты</a>
+        <a href="account.html" class="">Аккаунты</a>
+      </nav>
+      <div class="auth-strip">
+        <span id="headerAccountChip" class="user-pill">Загрузка...</span>
+        <button type="button" id="headerLogoutBtn" class="m-btn m-btn-sm m-btn-white">Выйти</button>
+      </div>
+    </div>
+  </header>
+  <div class="screentone-bar" aria-hidden="true"></div>
+
+  <main class="page-wrap">
+    <div class="subpage-header">
+      <div>
+        <span class="panel-tag red">РАЗДЕЛ #01 · РЕГЛАМЕНТ</span>
+        <h1>Правила сервера</h1>
+        <p>Категории правил, оглавление и редактор для аккаунтов с правом редактирования правил.</p>
+      </div>
+      <div class="subpage-jp">掟 · ЗАКОН</div>
+    </div>
+
+    <div class="manga-columns">
+      <aside class="manga-sidebar">
+        <h2 class="sidebar-heading">Оглавление</h2>
+        <ul class="sidebar-toc" id="dynamicRulesToc"></ul>
+      </aside>
+      <div class="manga-main-stack">
+        <div class="draft-alert">
+          <strong>Черновик правил (редактируемый пример)</strong>
+          Базовый шаблон правил Naruto RP. Выдайте право <code>can_edit_rules</code> нужному аккаунту в разделе <a href="account.html" style="color:var(--crimson);font-weight:800;text-decoration:underline;">«Аккаунты»</a>, чтобы разрешить редактирование.
+        </div>
+        <div id="rulesEditorLocked" class="draft-alert" style="display:none;">
+          <strong>Режим просмотра</strong>
+          Текущий аккаунт не имеет права <code>can_edit_rules</code>. Войдите в <code>HokageAdmin</code> или <code>RulesEditor</code> на странице <a href="account.html" style="color:var(--crimson);font-weight:800;text-decoration:underline;">«Аккаунты»</a>.
+        </div>
+        <div id="rulesEditorPanel" class="chapter-panel" style="display:none;">
+          <h2><span class="chapter-num">EDIT</span> Редактор правил</h2>
+          <form id="addRuleForm">
+            <div class="form-row-3">
+              <div class="m-field"><label for="ruleCategorySelect">Категория</label><select id="ruleCategorySelect" class="m-input"></select></div>
+              <div class="m-field"><label for="ruleCodeInput">Номер пункта</label><input type="text" id="ruleCodeInput" class="m-input" placeholder="1.4" required></div>
+              <div class="m-field"><label for="ruleNameInput">Заголовок</label><input type="text" id="ruleNameInput" class="m-input" placeholder="Название правила" required></div>
+            </div>
+            <div class="m-field"><label for="ruleDescInput">Текст правила</label><textarea id="ruleDescInput" class="m-input" placeholder="Описание правила..." required></textarea></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="m-btn m-btn-red">Добавить пункт</button>
+              <button type="button" id="resetRulesBtn" class="m-btn m-btn-white">Сбросить к черновику</button>
+            </div>
+          </form>
+        </div>
+        <div id="dynamicRulesContainer" class="manga-main-stack"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="screentone-bar" aria-hidden="true"></div>
+  <footer class="manga-footer">
+    <div class="footer-inner">
+      <div class="manga-brand">
+        <img src="logo-sns.png" alt="Логотип сервера SnS Project" class="manga-logo-img" style="border-color:#FFFFFF;">
+        <span class="brand-badge" style="border-color:#FFFFFF;">NARUTO<span>RP</span></span>
+        <span class="brand-meta">
+          <strong style="color:#FFFFFF;">[НАЗВАНИЕ ПРОЕКТА]</strong>
+          <small>GARRY'S MOD ROLEPLAY PORTAL</small>
+        </span>
+      </div>
+      <nav class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="rules.html">Правила</a>
+        <a href="info.html">Информация</a>
+        <a href="help.html">Помощь</a>
+        <a href="tickets.html">Тикеты</a>
+        <a href="account.html">Аккаунты</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      <span>© Naruto RP · Garry's Mod. Поля [ЗАГЛУШКА] / [ЧЕРНОВИК] заменяются данными сервера.</span>
+      <span>忍道 · СВИТОК ПРОЕКТА</span>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
