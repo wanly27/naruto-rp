@@ -64,3 +64,5 @@ BEGIN
     ALTER PUBLICATION supabase_realtime ADD TABLE public.ticket_messages;
   END IF;
 END $$;
+
+GRANT SELECT, INSERT ON public.ticket_messages TO authenticated;
