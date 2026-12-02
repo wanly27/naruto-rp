@@ -52,3 +52,7 @@
 .admin-rule>div:last-child{display:flex;gap:7px;flex-shrink:0}
 .admin-rule button{background:transparent;color:#cbd0d8;border:1px solid #414957;padding:6px 9px;font-size:10px;cursor:pointer}
 @media(max-width:680px){.admin-panel{padding:18px}.admin-grid{grid-template-columns:1fr}.admin-rules-section{grid-column:auto}.admin-rule-form{grid-template-columns:1fr}.admin-rule-form label:nth-child(4){grid-column:auto}.admin-row,.admin-ticket,.admin-rule{align-items:flex-start;flex-direction:column}.admin-role select,.admin-ticket select{width:100%}.admin-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Keep native hidden state authoritative over component display rules. */
+[hidden]{display:none!important;}
