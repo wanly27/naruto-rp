@@ -56,3 +56,28 @@
 
 /* Keep native hidden state authoritative over component display rules. */
 [hidden]{display:none!important;}
+
+/* Ticket conversation */
+.ticket-chat-modal{position:fixed;inset:0;z-index:100;background:#05070bdc;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+.ticket-chat-window{width:min(760px,100%);height:min(820px,92vh);display:flex;flex-direction:column;background:#11151d;border:1px solid #414957;box-shadow:0 25px 90px #000b}
+.ticket-chat-header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.ticket-chat-header h2{font:500 25px Oswald;margin:5px 0 0;overflow-wrap:anywhere}
+.chat-close{width:38px;height:38px;background:#1a202a;border:1px solid #3a424f;color:#fff;font-size:26px;cursor:pointer}
+.chat-messages{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.chat-message{max-width:86%;align-self:flex-start;padding:12px 14px;background:#1a202a;border:1px solid #303846;overflow-wrap:anywhere}
+.chat-message.chat-own{align-self:flex-end;background:#25232a;border-color:#55414a}
+.chat-message-meta{display:flex;gap:14px;align-items:center;justify-content:space-between;color:#c7cbd2;font-size:11px}
+.chat-message-meta time{font-size:9px;color:#818a98}
+.chat-message-body{margin-top:8px;font-size:13px;white-space:normal}
+.chat-message-body a{color:#c6a9ad;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.chat-attachments{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chat-image-link{display:block;width:112px;height:100px;border:1px solid #444c59;overflow:hidden}
+.chat-image-link img{width:100%;height:100%;object-fit:cover}
+.chat-compose{display:grid;gap:10px;padding:16px 20px;border-top:1px solid var(--line);background:#0d1118}
+.chat-compose textarea{width:100%;resize:vertical;min-height:76px;padding:12px;background:#080b11;border:1px solid #343b48;color:#f1f2f4}
+.chat-file-label{justify-self:start;color:#c5c9d0;font-size:11px;cursor:pointer}
+.chat-file-label input{display:block;max-width:100%;margin-top:6px;color:#8f98a5;font-size:10px}
+.chat-compose small{font-size:9px}
+.chat-compose .btn{justify-self:end}
+.ticket-open{margin-top:8px;padding:8px 12px;font-size:10px}
+@media(max-width:600px){.ticket-chat-modal{padding:0}.ticket-chat-window{height:100%;max-height:100%;width:100%;border:0}.chat-message{max-width:94%}.chat-messages{padding:14px}.ticket-chat-header{padding:14px}.chat-compose{padding:12px}.chat-image-link{width:88px;height:82px}}
