@@ -1,28 +1,39 @@
-# Naruto RP — Manga Edition
+# SHINOBI RP — портал проекта
 
-Сайт Garry's Mod Naruto RP в тёмной манга-эстетике с красными акцентами.
+Многостраничный сайт Naruto Roleplay для Garry's Mod. Интерфейс полностью переработан в тёмной эстетике Modern Anime: атмосферные изображения, сдержанная типографика, минималистичная навигация и адаптивная вёрстка.
 
-## Стек
-- Static frontend (GitHub Pages compatible)
-- Supabase Auth + PostgreSQL + Row Level Security
-- Supabase SQL migration: `supabase/migrations/001_initial_schema.sql`
+## Разделы
+- Главная — презентация проекта и навигация.
+- Правила — регламент с возможностью подгрузки категорий и пунктов из Supabase.
+- О проекте — информация о мире, ролевой системе и прогрессе.
+- Помощь — FAQ.
+- Тикеты — создание обращения и просмотр своих обращений.
+- Аккаунт — регистрация и вход по email/паролю.
 
-## Настройка
+## Запуск локально
+Откройте репозиторий через любой статический сервер (например, VS Code Live Server). Для корректной работы авторизации и тикетов требуется Supabase.
+
+## Подключение Supabase
 1. Создайте проект в Supabase.
-2. Выполните SQL из `supabase/migrations/001_initial_schema.sql` в SQL Editor.
-3. Скопируйте `config.example.js` в `config.js` и укажите Project URL и anon/publishable key.
-4. В Supabase Auth включите Email provider и настройте Site URL / Redirect URLs.
-5. Первый владелец назначается вручную в SQL Editor после регистрации — см. раздел Owner bootstrap ниже.
+2. Откройте SQL Editor и выполните `supabase/migrations/001_initial_schema.sql`.
+3. Скопируйте `config.example.js` в новый файл `config.js`.
+4. В `config.js` укажите Project URL и Publishable key (или legacy anon key) из Supabase → Project Settings → API:
+   ```js
+   window.NARUTO_RP_CONFIG = {
+     supabaseUrl: "https://YOUR-PROJECT.supabase.co",
+     supabaseAnonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+   };
+   ```
+5. Включите Email provider в Authentication → Providers. При необходимости настройте URL сайта и Redirect URLs в Authentication → URL Configuration.
+6. Добавьте `config.js` в корень проекта рядом с HTML-файлами. Он исключён из Git через `.gitignore`.
 
-## Важно
-- В браузере разрешено использовать только Supabase publishable/anon key.
-- Никогда не помещайте service_role key в frontend или GitHub Pages.
-- Роли и разрешения читаются из БД и защищены RLS; пользователь не может повысить себе роль.
-- Для выдачи привилегий используйте только SQL Editor / защищённую серверную функцию, не клиентский JS.
+**Важно:** в браузерный конфиг можно помещать только Publishable/anon key. Никогда не добавляйте `service_role` key. Роли выдаются только через защищённую серверную функцию владельца; не добавляйте клиентскую возможность самостоятельно назначать себе права.
 
-## Назначение первого владельца
-После регистрации владельца найдите его UUID в Authentication → Users и выполните:
-```sql
-insert into public.user_roles (user_id, role)
-values ('ВАШ-AUTH-USER-UUID', 'owner');
-```
+## Публикация на GitHub Pages
+В Settings → Pages выберите Deploy from a branch, ветку `main` и папку `/ (root)`. После публикации укажите URL сайта в Supabase Authentication → URL Configuration.
+
+## Перед открытием сервера
+Замените стартовые тексты и заполнители фактическими данными: названием проекта, IP:PORT, картой, Workshop-коллекцией, расписанием, правилами и контактами. Тексты на страницах — стартовый контент, а не утверждённый регламент сервера.
+
+## Технологии
+HTML, CSS, vanilla JavaScript, Supabase Auth и PostgreSQL с Row Level Security.
