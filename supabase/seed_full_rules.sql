@@ -4,7 +4,8 @@
 begin;
 
 insert into public.rules_categories (title, sort_order)
-values
+select v.title, v.sort_order
+from (values
   ('Термины и наказания', 0),
   ('1. Общие положения', 10),
   ('Игровые зоны', 20),
@@ -12,7 +13,10 @@ values
   ('3. Правила боевых действий', 40),
   ('4. Правила профессий / фракций', 50),
   ('5. Коммуникация и донаты', 60)
-on conflict do nothing;
+) as v(title, sort_order)
+where not exists (
+  select 1 from public.rules_categories c where lower(c.title) = lower(v.title)
+);
 
 with data(category, code, body, sort_order) as (values
 ('Термины и наказания','RP','RP — ролевая игра, при которой игрок действует от лица своего персонажа в рамках мира Naruto.',1),
