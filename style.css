@@ -495,3 +495,36 @@ html[data-theme="dark"] body .account-layout .form-panel .muted,
 html[data-theme="dark"] body .account-layout .profile-panel p{color:#bdb9b1!important}
 .nav-wrap>.theme-toggle{position:relative;z-index:2;visibility:visible;opacity:1;flex-shrink:0}
 @media(max-width:900px){.nav-wrap>.theme-toggle{display:inline-flex}}
+
+
+/* Contrast fixes for dark theme buttons and primary navigation */
+html[data-theme="dark"] .btn-light,
+html[data-theme="dark"] .ticket-open{
+ background:#eeeae2!important;
+ color:#17191d!important;
+ border-color:#eeeae2!important;
+ box-shadow:0 3px 12px #0003
+}
+html[data-theme="dark"] .btn-light:hover,
+html[data-theme="dark"] .ticket-open:hover{
+ background:#fff!important;
+ color:#111!important;
+ border-color:#fff!important
+}
+html[data-theme="dark"] .nav-links a{
+ color:#e4e0d8;
+ background:rgba(255,255,255,.035);
+ border-color:#41464d
+}
+html[data-theme="dark"] .nav-links a:hover,
+html[data-theme="dark"] .nav-links a.active{
+ color:#fff;
+ background:#34383e;
+ border-color:#686d75;
+ box-shadow:0 3px 12px #0003
+}
+@media(max-width:680px){
+ html[data-theme="dark"] .nav-links a{background:#24282e;border-color:#41464d}
+ html[data-theme="dark"] .nav-links a:hover,
+ html[data-theme="dark"] .nav-links a.active{background:#363b42;border-color:#686d75}
+}
