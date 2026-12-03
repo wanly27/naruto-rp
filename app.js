@@ -1,6 +1,11 @@
 (()=>{
 const cfg=window.NARUTO_RP_CONFIG||{},ready=!!(window.supabase&&cfg.supabaseUrl&&cfg.supabaseAnonKey),db=ready?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null,status=document.querySelector("[data-status]");
 let toastTimer,currentUser=null,currentRole="player";
+const themeButton=document.querySelector("[data-theme-toggle]");
+const applyTheme=theme=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem("shinobi-theme",theme)}catch(e){}if(themeButton){const dark=theme==="dark";themeButton.querySelector("[data-theme-icon]").textContent=dark?"☀":"☾";themeButton.querySelector("[data-theme-label]").textContent=dark?"Светлая тема":"Тёмная тема";themeButton.setAttribute("aria-label",dark?"Переключить на светлую тему":"Переключить на тёмную тему");themeButton.title=dark?"Переключить на светлую тему":"Переключить на тёмную тему"}};
+applyTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
+themeButton?.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
 const say=(m,e=false)=>{if(!status)return;status.textContent=m;status.dataset.error=e?"true":"false";clearTimeout(toastTimer);toastTimer=setTimeout(()=>status.textContent="",5000)};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const requireDb=()=>{if(!db)throw Error("Supabase не подключён.");return db},isTicketStaff=()=>["rp_curator","moderator","admin","curator","developer","owner"].includes(currentRole),isStaff=()=>["moderator","admin","curator","developer","owner"].includes(currentRole),isOwner=()=>currentRole==="owner";
