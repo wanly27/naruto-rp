@@ -479,3 +479,19 @@ html[data-theme="dark"] .nav-links a.active{
  .nav-links a:hover,.nav-links a.active{background:rgba(120,116,108,.12);border-color:rgba(120,116,108,.22)}
  html[data-theme="dark"] .nav-links a:hover,html[data-theme="dark"] .nav-links a.active{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
 }
+
+
+/* Account page theme and header visibility fixes */
+html[data-theme="dark"] body .account-layout .form-panel,
+html[data-theme="dark"] body .account-layout .profile-panel{
+ background-color:#1b1e23!important;color:#eceae5!important;border-color:#393e45!important
+}
+html[data-theme="dark"] body .account-layout .form-panel label,
+html[data-theme="dark"] body .account-layout .profile-panel h2{color:#f0ede6!important}
+html[data-theme="dark"] body .account-layout .form-panel input{
+ background:#121519!important;color:#f0ede6!important;border-color:#42474e!important
+}
+html[data-theme="dark"] body .account-layout .form-panel .muted,
+html[data-theme="dark"] body .account-layout .profile-panel p{color:#bdb9b1!important}
+.nav-wrap>.theme-toggle{position:relative;z-index:2;visibility:visible;opacity:1;flex-shrink:0}
+@media(max-width:900px){.nav-wrap>.theme-toggle{display:inline-flex}}
