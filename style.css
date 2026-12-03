@@ -528,3 +528,37 @@ html[data-theme="dark"] .nav-links a.active{
  html[data-theme="dark"] .nav-links a:hover,
  html[data-theme="dark"] .nav-links a.active{background:#363b42;border-color:#686d75}
 }
+
+
+/* Navigation stays neutral by default; highlight only while hovering */
+.nav-links a,
+html[data-theme="dark"] .nav-links a{
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important
+}
+.nav-links a.active,
+html[data-theme="dark"] .nav-links a.active{
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important
+}
+.nav-links a:hover,
+html[data-theme="dark"] .nav-links a:hover{
+ background:rgba(120,116,108,.12)!important;
+ border-color:rgba(120,116,108,.24)!important;
+ box-shadow:none!important
+}
+html[data-theme="dark"] .nav-links a:hover{
+ background:rgba(255,255,255,.10)!important;
+ border-color:rgba(255,255,255,.20)!important
+}
+@media(max-width:680px){
+ .nav-links a.active,
+ html[data-theme="dark"] .nav-links a.active{
+  background:transparent!important;
+  border-color:transparent!important
+ }
+ .nav-links a:hover{background:rgba(120,116,108,.12)!important;border-color:rgba(120,116,108,.24)!important}
+ html[data-theme="dark"] .nav-links a:hover{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.20)!important}
+}
