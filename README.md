@@ -1,39 +1,41 @@
-# SHINOBI RP — портал проекта
+# SHINOBI RP — портал Naruto RP
 
-Многостраничный сайт Naruto Roleplay для Garry's Mod. Интерфейс полностью переработан в тёмной эстетике Modern Anime: атмосферные изображения, сдержанная типографика, минималистичная навигация и адаптивная вёрстка.
+Многостраничный сайт Naruto Roleplay для Garry's Mod. Визуальный стиль: японская editorial-эстетика — бумажный фон, графитовая типографика, красные акценты и скруглённые панели.
 
-## Разделы
-- Главная — презентация проекта и навигация.
-- Правила — регламент с возможностью подгрузки категорий и пунктов из Supabase.
-- О проекте — информация о мире, ролевой системе и прогрессе.
-- Помощь — FAQ.
-- Тикеты — создание обращения и просмотр своих обращений.
-- Аккаунт — регистрация и вход по email/паролю.
+## Страницы
+- `index.html` — главная.
+- `rules.html` — правила из Supabase.
+- `info.html` — информация о проекте.
+- `help.html` — FAQ.
+- `tickets.html` — обращения и чат.
+- `account.html` — авторизация и панели персонала.
 
-## Запуск локально
-Откройте репозиторий через любой статический сервер (например, VS Code Live Server). Для корректной работы авторизации и тикетов требуется Supabase.
+## Основные файлы
+- `style.css` — все стили сайта.
+- `app.js` — авторизация, правила, тикеты, чат и панели персонала.
+- `config.js` — URL Supabase и публичный Publishable/anon key.
+- `config.example.js` — шаблон конфигурации для локальной копии.
+- `logo-sns.png` — логотип.
+- `supabase/migrations/` — SQL-миграции базы данных.
+- `supabase/seed_full_rules.sql` — заполнение категорий и полного списка правил.
 
-## Подключение Supabase
-1. Создайте проект в Supabase.
-2. Откройте SQL Editor и выполните `supabase/migrations/001_initial_schema.sql`.
-3. Скопируйте `config.example.js` в новый файл `config.js`.
-4. В `config.js` укажите Project URL и Publishable key (или legacy anon key) из Supabase → Project Settings → API:
-   ```js
-   window.NARUTO_RP_CONFIG = {
-     supabaseUrl: "https://YOUR-PROJECT.supabase.co",
-     supabaseAnonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
-   };
-   ```
-5. Включите Email provider в Authentication → Providers. При необходимости настройте URL сайта и Redirect URLs в Authentication → URL Configuration.
-6. Добавьте `config.js` в корень проекта рядом с HTML-файлами. Он исключён из Git через `.gitignore`.
+## Локальный запуск
+Откройте репозиторий через статический сервер, например VS Code Live Server. Для авторизации, правил и тикетов нужен настроенный Supabase.
 
-**Важно:** в браузерный конфиг можно помещать только Publishable/anon key. Никогда не добавляйте `service_role` key. Роли выдаются только через защищённую серверную функцию владельца; не добавляйте клиентскую возможность самостоятельно назначать себе права.
+## Supabase
+Файлы SQL не запускаются автоматически. В SQL Editor проекта выполните миграции по порядку:
+1. `supabase/migrations/001_initial_schema.sql`
+2. `supabase/migrations/002_ticket_chat.sql`
+3. `supabase/migrations/002_ticket_chat_workspace.sql`
+4. `supabase/migrations/003_ticket_privacy.sql`
+5. `supabase/migrations/004_staff_roles.sql`
 
-## Публикация на GitHub Pages
-В Settings → Pages выберите Deploy from a branch, ветку `main` и папку `/ (root)`. После публикации укажите URL сайта в Supabase Authentication → URL Configuration.
+Если проект уже настроен, не запускайте миграции повторно без необходимости. `supabase/seed_full_rules.sql` — отдельный скрипт для загрузки категорий и правил; запускайте его отдельно после миграций.
 
-## Перед открытием сервера
-Замените стартовые тексты и заполнители фактическими данными: названием проекта, IP:PORT, картой, Workshop-коллекцией, расписанием, правилами и контактами. Тексты на страницах — стартовый контент, а не утверждённый регламент сервера.
+В `config.js` указываются Project URL и только публичный Publishable/anon key. Такой ключ предназначен для браузера; безопасность данных обеспечивается RLS-политиками. Никогда не добавляйте в сайт или репозиторий `service_role` key, секреты или пароли.
+
+## GitHub Pages
+В Settings → Pages выберите Deploy from a branch, ветку `main` и папку `/ (root)`. После публикации проверьте Site URL и Redirect URLs в Supabase Authentication → URL Configuration.
 
 ## Технологии
-HTML, CSS, vanilla JavaScript, Supabase Auth и PostgreSQL с Row Level Security.
+HTML, CSS, vanilla JavaScript, Supabase Auth, PostgreSQL и Row Level Security.
